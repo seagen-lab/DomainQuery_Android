@@ -8,6 +8,7 @@ This guide covers every feature of DomainQ. Some features (reminders, background
 - [Smart variants](#smart-variants)
 - [Reading the results](#reading-the-results)
 - [Domain details](#domain-details)
+- [Related sites](#related-sites)
 - [Background searches](#background-searches)
 - [Clipboard suggestions](#clipboard-suggestions)
 - [Favorites and reminders](#favorites-and-reminders)
@@ -149,6 +150,26 @@ The detail screen shows what registrars charge for the domain's TLD, sorted by *
 - Price lists are downloaded at most once a day. No domain names are sent — only the full price lists are fetched.
 - Turn this off, or change the display currency, under **Settings**.
 
+## Related sites
+
+DomainQ can tell you when a registered domain seems to belong to the same owner as other domains you have checked. It compares fingerprints that owners tend to reuse:
+
+- **Name servers.** Every lookup records the domain's name servers. Defaults that thousands of unrelated owners share (registrar and DNS-host defaults such as Namecheap, GoDaddy, Google, Azure, Vercel or NS1) and parking pages are ignored. Cloudflare gives each account its own pair of name servers, but reuses pairs across accounts, so a shared Cloudflare pair is only a **weak** hint.
+- **Analytics and ad codes** (opt-in). With **Detect analytics and ad codes** on, DomainQ reads the home page of each registered domain you search by its full name (up to 20 per search) or open in the detail screen, once a week at most. If the page loads a Google Tag Manager container, the container is read too. It looks for the IDs of 30+ tools, including Google Analytics, Tag Manager, Google Ads, AdSense, Meta Pixel, Microsoft Clarity, Hotjar, Yandex Metrica, TikTok, Baidu Tongji, CNZZ, 51.la, Umami, Plausible, Fathom, Matomo, Mixpanel, PostHog, HubSpot, Crisp and tawk.to. A self-hosted analytics server and a redirect to another site also count.
+
+When a match is found:
+
+- A notice pops up at the bottom of the screen, for example *Related: superuser.com and serverfault.com, askubuntu.com — Same Google Analytics tag*. Tap **View** to open the domain.
+- Result rows show a **N related** tag.
+- The detail screen shows a **Related sites** card. Each shared fingerprint is marked **Strong** (an analytics or ad ID) or **Weak** (name servers, or an ID shared by more than 25 of your domains, such as a theme default). Tap a domain to open it. Below that are the name servers and IDs found on this site, and **Read again** reads the home page now.
+
+Keep in mind:
+
+- Matches only come from domains you have checked on this device. DomainQ does not search the internet for other sites with the same ID.
+- Some sites block automated visits (for example with a Cloudflare challenge); the card then says the page could not be read, and IDs found earlier are kept.
+- A shared ID is strong evidence of a shared owner or agency, not proof.
+- Records stay on your device. **Clear lookup cache** deletes them too.
+
 ## Favorites and reminders
 
 Add a domain to **Favorites** with the star on its result row or in its detail screen.
@@ -179,6 +200,8 @@ Rechecks run every **6, 12 or 24 hours** (set in Settings). Use **Check now** to
 | Domain hacks | Check names that use part of the keyword as the TLD. |
 | Drop vowels | Check vowel-less domain hacks. |
 | Traffic estimate | Fetch Similarweb estimates on the detail screen for registered domains. |
+| Find related sites | Compare name servers (and, with the next setting, analytics and ad IDs) with domains you have checked, and pop up a notice when they match. On by default. See [Related sites](#related-sites). |
+| Detect analytics and ad codes | Read the home page of domains you search by full name or open, to find analytics and ad IDs. Off by default. The site sees one visit from your device, as if you opened it in a browser. |
 | Price comparison | Show registrar prices on the detail screen. On by default. |
 | Display currency | USD, EUR, CNY, GBP or JPY for price comparison. |
 | Clipboard suggestions | Offer to search copied text when you return to the app. |
@@ -221,7 +244,7 @@ Rechecks run every **6, 12 or 24 hours** (set in Settings). Use **Check now** to
 | Setting | Description |
 | --- | --- |
 | Google Drive sync | Optional. Syncs your app data to the hidden app data folder in your own Google Drive. Some builds may not include it. |
-| Clear lookup cache | Deletes cached lookup results. Favorites and history are kept. |
+| Clear lookup cache | Deletes cached lookup results and related-site records. Favorites and history are kept. |
 | Android Auto Backup | Android can back up the app's data to your Google account and restore it on a new device. Managed in your system backup settings. |
 
 ## Layouts

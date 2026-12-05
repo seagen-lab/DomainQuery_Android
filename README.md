@@ -22,6 +22,7 @@
 - **Organized results.** Grouped by name, collapsible, with "Collapse all / Expand all" and an "Available only" filter. Tags show the registration year (or "Nd ago"), For sale, expiry countdown, Restricted, and Unknown with a reason.
 - **Domain details.** Registered, expiry and updated dates, registrar, status codes, name servers, and the raw RDAP/WHOIS response.
 - **Traffic estimate.** For registered domains, an optional Similarweb estimate: monthly visits, global and country rank, bounce rate, pages per visit, average visit duration, traffic sources and top countries.
+- **Related sites.** Spots registered domains that seem to share an owner with other domains you have checked: the same name servers, or (opt-in) the same analytics and ad IDs on their home pages, from 30+ tools such as Google Analytics, Tag Manager, AdSense, Meta Pixel, Baidu Tongji, CNZZ, Umami and Plausible. Matches pop up in the app and are marked strong or weak. Everything is matched on your device.
 - **Price comparison.** First-year, renewal and transfer prices from registrars' own official public price lists (Porkbun, OVHcloud), sorted by renewal price and converted with European Central Bank reference rates. No domain names are sent.
 - **Register guide.** For available domains, quick links to Cloudflare, Spaceship, NameSilo, Namecheap and Porkbun, opened in an in-app half-screen browser.
 - **Favorites, History and recent searches.** Rerun any previous query with one tap.
@@ -63,6 +64,7 @@ The app contacts:
 - **Each TLD registry's RDAP or WHOIS server**, to look up the domains you search.
 - **Similarweb** (optional, can be turned off), to fetch a traffic estimate for registered domains you open.
 - **Public DNS resolvers** (Cloudflare, Google, AliDNS) only if you turn on "DNS precheck" (off by default).
+- **The websites of domains you check**, and **Google Tag Manager** for the containers they load, only if you turn on "Detect analytics and ad codes" (off by default), to read their home pages.
 - **Google Drive** only if you turn on sync; data goes to your own Drive app data folder.
 
 See the full [Privacy Policy](docs/PRIVACY.md).

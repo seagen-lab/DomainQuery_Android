@@ -1,6 +1,6 @@
 # DomainQ Privacy Policy
 
-**Effective date:** 2026-11-17
+**Effective date:** 2026-12-06
 
 This policy explains what data the DomainQ Android app (package `app.seagenlab.domainquery`, published by seagen-lab) handles and where it goes.
 
@@ -19,6 +19,7 @@ DomainQ stores the following locally in its private app storage:
 - Favorites and their last known status
 - Search history and recent searches
 - Cached lookup results (you can clear them in Settings, or set the cache duration to Off)
+- Related-site records: the name servers of registered domains you have checked and, if you turn on **Detect analytics and ad codes**, the analytics and ad IDs found on their home pages. They are used only to show related sites on your device, are not included in Google Drive sync, and are deleted when you clear the lookup cache.
 - Settings and preferences
 - Clipboard fingerprints (see [Clipboard](#clipboard))
 
@@ -34,6 +35,8 @@ DomainQ connects directly from your device to the following services. Each servi
 | **TLD registries' RDAP and WHOIS servers** (as listed by IANA) | Every domain lookup | The domain name being checked |
 | **Public DNS resolvers**: Cloudflare, Google, AliDNS (DNS-over-HTTPS) | Only if you turn on **DNS precheck**. **Off by default.** | The domain name being checked |
 | **Similarweb** | When you open the detail screen of a registered domain and **Traffic estimate** is on. Can be turned off in Settings. | The domain name |
+| **Websites of domains you check** | Only if you turn on **Detect analytics and ad codes** (**off by default**): when you search a registered domain by its full name or open its details, at most once a week per domain, or when you tap **Read again** | One ordinary request for the home page (`https://` first, then `http://`), with a standard mobile browser user agent and no cookies, as if you opened the site in a browser |
+| **Google Tag Manager** (`www.googletagmanager.com`) | With **Detect analytics and ad codes** on, when a home page loads a Tag Manager container | A request for that public container file (`gtm.js?id=GTM-…`); the domain name is not included |
 | **Google Drive** (your own account) | Only if you turn on **Google Drive sync** | Your DomainQ data, stored in your Drive's hidden app data folder (`appDataFolder`), which is only accessible to DomainQ |
 | **Porkbun** (`api.porkbun.com`) and **OVHcloud** (`eu.api.ovh.com`) | When you open a domain's details with **Price comparison** on (on by default), at most once a day | A request for each registrar's full public price list; **no domain names** |
 | **European Central Bank** (`ecb.europa.eu`) | With **Price comparison** on, at most once a day | A request for the public daily exchange-rate file |
@@ -78,7 +81,7 @@ We do not sell, rent or share your data. We do not receive your data at all, exc
 
 ## Your choices
 
-- Turn off **Traffic estimate**, **Clipboard suggestions**, **DNS precheck**, **Reminders** or **Google Drive sync** in Settings.
+- Turn off **Traffic estimate**, **Find related sites**, **Detect analytics and ad codes**, **Clipboard suggestions**, **DNS precheck**, **Reminders** or **Google Drive sync** in Settings.
 - Clear the lookup cache or history at any time.
 - Delete all data by clearing the app's storage or uninstalling it.
 

@@ -2,6 +2,16 @@
 
 All notable changes to DomainQ are listed here. Downloads are on the [Releases page](https://github.com/seagen-lab/DomainQuery_Android/releases).
 
+## 0.4.0 (2026-12-06)
+
+### Added
+
+- **Related sites:** DomainQ notices when a registered domain you check shares a fingerprint with other domains you have checked on this device, and pops up a notice in the app (**View** opens the domain). Result rows show a **N related** tag, and the detail screen has a **Related sites** card with each match marked **Strong** or **Weak**. Tap a domain in the card to open it.
+  - **Same name servers:** compared on every lookup. Registrar and DNS-host defaults (Namecheap, GoDaddy, Google, Azure, Vercel, NS1 and others) and parking pages are ignored. A shared Cloudflare name-server pair is a weak hint, because Cloudflare reuses pairs across accounts.
+  - **Same analytics and ad codes** (opt-in, Settings → **Detect analytics and ad codes**): reads the home page of domains you search by full name or open, plus any Google Tag Manager container it loads, and looks for the IDs of 30+ tools: Google Analytics (GA4 and Universal), Tag Manager, Google Ads, AdSense, Meta Pixel, Microsoft Clarity, Microsoft Ads, Hotjar, Yandex Metrica, TikTok, Baidu Tongji, CNZZ, 51.la, GrowingIO, Umami, Plausible, Fathom, Matomo, StatCounter, Mixpanel, Amplitude, Segment, Heap, PostHog, LinkedIn, Pinterest, Snapchat, X, Reddit, HubSpot, Crisp, tawk.to, Intercom, Klaviyo, Crazy Egg, Mouseflow and Cloudflare Web Analytics. It also notes self-hosted analytics servers and redirects to another site.
+  - An ID shared by more than 25 of your checked domains (a theme or plugin default, for example) is shown as weak.
+  - Everything is matched on your device against domains you have checked yourself. Nothing is collected on a schedule and nothing is uploaded. Clearing the lookup cache clears these records too.
+
 ## 0.3.1 (2026-11-18)
 
 ### Added
