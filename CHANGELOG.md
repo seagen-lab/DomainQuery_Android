@@ -2,6 +2,18 @@
 
 All notable changes to DomainQ are listed here. Downloads are on the [Releases page](https://github.com/seagen-lab/DomainQuery_Android/releases).
 
+## 0.6.0 (2026-12-07)
+
+### Added
+
+- **AI apps (MCP):** DomainQ can now run an MCP (Model Context Protocol) server on your phone, so AI apps such as Claude, ChatGPT, Codex or Cursor can check domains with DomainQ's own engine. Turn it on in **Settings → AI apps (MCP)**.
+  - Tools: `search_domains`, `domain_details`, `domain_history`, `list_tlds`, `list_tld_groups`, `save_tld_group` and `server_status`, plus five saved prompts (name ideas, domain report, drop watch, brand check, bulk check). They are the same tools and results as the desktop DomainQ MCP server.
+  - Lookups run on your phone and ask the registries directly, as in the app. Results share the app's cache, TLD lists and concurrency setting.
+  - Apps on the same phone connect to `http://127.0.0.1:8787/mcp`; a computer connected by USB can use `adb forward`.
+- **Temporary Cloudflare tunnel:** one switch gives the server a temporary public `https://….trycloudflare.com` address for AI apps on other devices. No Cloudflare account or domain is needed. The address changes each time the tunnel starts. It uses Cloudflare's open-source `cloudflared` client (Apache 2.0), included in the app for 64-bit ARM phones.
+- **Connect prompt:** **Copy connect prompt** copies a paragraph to paste into your AI app; it adds DomainQ by itself and checks it once. **Copy URL** is for apps that only take a URL. Both include an access token; **Reset token** disconnects every app that has the old one.
+- **Keep running in the background:** the server runs as a foreground service with a notification. The MCP screen shows whether DomainQ is exempt from battery optimization and opens the autostart and background settings of Xiaomi, Huawei, Honor, OPPO, OnePlus, vivo and Samsung phones.
+
 ## 0.5.1 (2026-12-07)
 
 ### Changed

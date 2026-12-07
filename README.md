@@ -26,6 +26,7 @@
 - **Traffic estimate.** For registered domains, an optional Similarweb estimate: monthly visits, global and country rank, bounce rate, pages per visit, average visit duration, traffic sources and top countries.
 - **Related sites.** Spots registered domains that seem to share an owner with other domains you have checked: the same name servers, or (opt-in) the same analytics and ad IDs on their home pages, from 30+ tools such as Google Analytics, Tag Manager, AdSense, Meta Pixel, Baidu Tongji, CNZZ, Umami and Plausible. Matches pop up in the app and are marked strong or weak. Everything is matched on your device.
 - **Price comparison.** First-year, renewal and transfer prices from registrars' own official public price lists (Porkbun, OVHcloud), sorted by renewal price and converted with European Central Bank reference rates. No domain names are sent.
+- **AI apps (MCP).** Run an MCP server on the phone so AI apps such as Claude, ChatGPT, Codex or Cursor can check domains with DomainQ's engine: the same tools as the desktop DomainQ MCP server, an optional temporary Cloudflare tunnel (no account or domain needed) for apps on other devices, and a connect prompt to paste into your AI app.
 - **Register guide.** For available domains, quick links to Cloudflare, Spaceship, NameSilo, Namecheap and Porkbun, opened in an in-app half-screen browser.
 - **Favorites, History and recent searches.** Rerun any previous query with one tap.
 - **Adaptive layout.** Phone, landscape (navigation rail), and two-pane list + detail on foldables and tablets. Light and dark themes.
@@ -68,6 +69,7 @@ The app contacts:
 - **Public DNS resolvers** (Cloudflare, Google, AliDNS) only if you turn on "DNS precheck" (off by default).
 - **The websites of domains you check**, and **Google Tag Manager** for the containers they load, only if you turn on "Detect analytics and ad codes" (off by default), to read their home pages.
 - **The Internet Archive** (web.archive.org) only when you tap "Look up in the Wayback Machine" on a domain's detail screen.
+- **Cloudflare** only while the temporary tunnel for AI apps (MCP) is on; requests from your AI apps then pass through it.
 - **Google Drive** only if you turn on sync; data goes to your own Drive app data folder.
 
 See the full [Privacy Policy](docs/PRIVACY.md).

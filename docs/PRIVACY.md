@@ -22,6 +22,7 @@ DomainQ stores the following locally in its private app storage:
 - Wayback Machine capture counts for domains you looked up there, kept for a day and deleted when you clear the lookup cache
 - Related-site records: the name servers of registered domains you have checked and, if you turn on **Detect analytics and ad codes**, the analytics and ad IDs found on their home pages. They are used only to show related sites on your device, are not included in Google Drive sync, and are deleted when you clear the lookup cache.
 - Settings and preferences
+- If you use **AI apps (MCP)**: the server's access token, TLD groups saved by AI apps, and any prompt files you add. They are kept in private app storage and deleted when you uninstall the app.
 - Clipboard fingerprints (see [Clipboard](#clipboard))
 
 This data stays on your device unless you use Android Auto Backup or Google Drive sync (see below). Uninstalling the app deletes it.
@@ -43,7 +44,10 @@ DomainQ connects directly from your device to the following services. Each servi
 | **Porkbun** (`api.porkbun.com`) and **OVHcloud** (`eu.api.ovh.com`) | When you open a domain's details with **Price comparison** on (on by default), at most once a day | A request for each registrar's full public price list; **no domain names** |
 | **European Central Bank** (`ecb.europa.eu`) | With **Price comparison** on, at most once a day | A request for the public daily exchange-rate file |
 | **GitHub** (`api.github.com`) | At most once a day when **Check for updates automatically** is on (on by default), or when you tap **Check for updates now** | A request for the latest public release of DomainQ; no personal data |
+| **Cloudflare** (`trycloudflare.com` and Cloudflare's tunnel network) | Only while **Temporary Cloudflare tunnel** is on in **AI apps (MCP)** (**off by default**) | The tunnel connection itself. Requests from your AI apps, including the domains they ask about and their results, pass through Cloudflare to the server on your phone, under Cloudflare's policies |
 | **Websites you choose to open** | When you tap **Preview site**, **Open on Similarweb**, a Wayback Machine link in the History card, or a registrar link in the Register guide | Opened in an in-app browser tab (Custom Tab) provided by your browser, subject to that browser's and website's policies |
+
+With **Run MCP server** on (**off by default**), DomainQ listens on `127.0.0.1` (this phone only). AI apps that have the access token, on this phone or through the tunnel, can ask it to look up domains; those lookups make the same registry and Internet Archive requests described above.
 
 Registrar links in the Register guide (Cloudflare, Spaceship, NameSilo, Namecheap, Porkbun) are ordinary links. DomainQ does not share any data with these registrars beyond opening their page.
 
@@ -68,6 +72,8 @@ Notifications are generated on your device. You can deny or revoke the permissio
 
 When reminders are on, DomainQ periodically rechecks your favorites in the background (every 6, 12 or 24 hours). These rechecks make the same registry requests described above, for your favorite domains only.
 
+When **Run MCP server** is on, DomainQ keeps a foreground service with a notification running, so AI apps can reach it until you turn it off.
+
 ## Backups
 
 - **Android Auto Backup:** if backup is enabled on your device, Android may back up DomainQ's app data to your Google account under Google's policies, and restore it on reinstall or a new device. You control this in your system settings.
@@ -83,7 +89,7 @@ We do not sell, rent or share your data. We do not receive your data at all, exc
 
 ## Your choices
 
-- Turn off **Traffic estimate**, **Find related sites**, **Detect analytics and ad codes**, **Clipboard suggestions**, **DNS precheck**, **Reminders** or **Google Drive sync** in Settings.
+- Turn off **Traffic estimate**, **Find related sites**, **Detect analytics and ad codes**, **Clipboard suggestions**, **DNS precheck**, **Reminders** or **Google Drive sync** in Settings, and **Run MCP server** or **Temporary Cloudflare tunnel** in **AI apps (MCP)**.
 - Clear the lookup cache or history at any time.
 - Delete all data by clearing the app's storage or uninstalling it.
 

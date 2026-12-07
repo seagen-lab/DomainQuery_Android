@@ -11,6 +11,7 @@ This guide covers every feature of DomainQ. Some features (reminders, background
 - [Expired domains](#expired-domains)
 - [History](#history)
 - [Related sites](#related-sites)
+- [AI apps (MCP)](#ai-apps-mcp)
 - [Background searches](#background-searches)
 - [Clipboard suggestions](#clipboard-suggestions)
 - [Favorites and reminders](#favorites-and-reminders)
@@ -210,6 +211,32 @@ Keep in mind:
 - Some sites block automated visits (for example with a Cloudflare challenge); the card then says the page could not be read, and IDs found earlier are kept.
 - A shared ID is strong evidence of a shared owner or agency, not proof.
 - Records stay on your device. **Clear lookup cache** deletes them too.
+
+## AI apps (MCP)
+
+DomainQ can serve its lookups to AI apps (Claude, ChatGPT, Codex, Cursor and others) over MCP, the Model Context Protocol. Open **Settings → AI apps (MCP)**.
+
+1. Turn on **Run MCP server**. A notification shows while it runs. The local endpoint is `http://127.0.0.1:8787/mcp` (if that port is busy, the screen shows the one in use).
+2. To reach it from another device, turn on **Temporary Cloudflare tunnel**. After a few seconds the screen shows a public `https://….trycloudflare.com/mcp` address. No Cloudflare account or domain is needed; the address changes every time the tunnel starts.
+3. Tap **Copy connect prompt** and paste it into your AI app. The prompt tells the app how to add DomainQ (Claude Code, Codex, Cursor, Claude Desktop, or apps that take a connector URL) and to check it once. Apps that only take a URL can use **Copy URL**.
+
+On a computer connected by USB, you can skip the tunnel: run `adb forward tcp:8787 tcp:8787` and use `http://127.0.0.1:8787/mcp`.
+
+What the AI app can do:
+
+- `search_domains`: check keywords and domains across TLDs, with the same input rules and variants as the Search tab. Results include notable findings, such as names about to drop, parked or for-sale names, and domains that share name servers.
+- `domain_details` and `domain_history`: registrar, dates, statuses, name servers, the release estimate of an expired name, registry events and (on request) Wayback Machine captures.
+- `list_tlds`, `list_tld_groups` and `save_tld_group`: browse TLDs and keep named TLD groups.
+- `server_status`: what the server is doing.
+- Five saved prompts: name ideas, domain report, drop watch, brand check and bulk check.
+
+Keep in mind:
+
+- The prompt and the URL contain an access token. Share them only with your own AI apps. **Reset token** disconnects every app that has the old one; copy the prompt again to reconnect.
+- Through the tunnel, requests pass through Cloudflare, and long searches return after at most 90 seconds without live progress. Unfinished lookups are listed so the app can ask again.
+- The tunnel is available on 64-bit ARM phones (arm64-v8a). On other phones the local server still works.
+- Android may stop background apps to save battery. Under **Keep running in the background**, exempt DomainQ from battery optimization, and on Xiaomi, Huawei, Honor, OPPO, OnePlus, vivo or Samsung phones open **Autostart and background settings** and allow DomainQ to run in the background.
+- Turning off **Run MCP server** stops the tunnel too.
 
 ## Favorites and reminders
 
