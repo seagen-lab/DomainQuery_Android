@@ -2,6 +2,12 @@
 
 All notable changes to DomainQ are listed here. Downloads are on the [Releases page](https://github.com/seagen-lab/DomainQuery_Android/releases).
 
+## 0.4.1 (2026-12-07)
+
+### Changed
+
+- **A TLD you type joins the search.** When a full domain uses a TLD that is not among your selected TLDs, such as `musicgenerator.si`, that TLD is added for this search only, so every group tries it: hyphen variants, phrase combinations and short forms too (`music-generator.si`). It is listed first in each group, and your TLD selection is not changed.
+
 ## 0.4.0 (2026-12-06)
 
 ### Added
