@@ -2,6 +2,18 @@
 
 All notable changes to DomainQ are listed here. Downloads are on the [Releases page](https://github.com/seagen-lab/DomainQuery_Android/releases).
 
+## 0.5.1 (2026-12-07)
+
+### Changed
+
+- **A TLD after words with spaces** now applies to the whole name: `song generator.music` checks `songgenerator.music` and `song-generator.music`, instead of `song` and `generator` separately. To search a keyword and a domain side by side, separate them with a comma. Copied text keeps a domain apart from the words around it.
+- **Available only** and **Expired** are separate views: turning one on turns the other off. On a narrow screen the second chip moves to its own line, so the count and the buttons stay visible.
+
+### Fixed
+
+- **.cn lookups (including the Chinese-script .cn domains, xn--fiqs8s and xn--fiqz9s)** work again through a VPN or proxy. When CNNIC's WHOIS server doesn't answer by its name, DomainQ asks your DNS service for the server's real address and queries it directly; only the server name `whois.cnnic.cn` is sent, never the domain you check. If CNNIC still can't be reached, the result says so instead of "Lookup failed", and a search with many .cn names no longer stalls.
+- Second-level names such as `.com.cn` and `.org.cn` are recognized as suffixes, and names CNNIC doesn't open to the public (such as `.gov.cn` or `.edu.cn`) are never shown as available.
+
 ## 0.5.0 (2026-12-07)
 
 ### Added

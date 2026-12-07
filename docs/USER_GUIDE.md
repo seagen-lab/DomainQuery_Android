@@ -31,7 +31,7 @@ DomainQ needs Android 8.0 or later.
 Type into the search box on the **Search** tab and press search. There are two kinds of input:
 
 - **A keyword**, such as `coolapp`. DomainQ checks it against every selected TLD (`coolapp.com`, `coolapp.io`, ...).
-- **Words with spaces**, such as `nano banana`. They are treated as one name: DomainQ checks `nanobanana` and the hyphen combinations (`nano-banana`; with three words also `nano-bananapro`, `nanobanana-pro`, `nano-banana-pro`). Several spaces in a row count as one. If the words include filler words, short forms are checked too, tagged **Short form**: `reference to video` also checks `reference2video`, `reference-2-video` (to → 2, for → 4) and `referencevideo`, `reference-video` (filler words such as to, for, the, of, and left out, as long as two words remain). Turn this off with **Settings > Spaces join words** to make spaces separate keywords again.
+- **Words with spaces**, such as `nano banana`. They are treated as one name: DomainQ checks `nanobanana` and the hyphen combinations (`nano-banana`; with three words also `nano-bananapro`, `nanobanana-pro`, `nano-banana-pro`). Several spaces in a row count as one. A TLD on the last word belongs to the whole name: `song generator.music` (or `song generator .music`) checks `songgenerator.music` and `song-generator.music` first, then the same names with your other selected TLDs. To search a keyword and a domain side by side, separate them with a comma. If the words include filler words, short forms are checked too, tagged **Short form**: `reference to video` also checks `reference2video`, `reference-2-video` (to → 2, for → 4) and `referencevideo`, `reference-video` (filler words such as to, for, the, of, and left out, as long as two words remain). Turn this off with **Settings > Spaces join words** to make spaces separate keywords again.
 - **One or more full domains**, such as `coolapp.io` or `example.com example.net`. Separate them with spaces, new lines or commas. The domain you typed is checked first, then the same name with your other selected TLDs (`coolapp.com`, `coolapp.ai`, ...). Turn this off with **Settings > Also try other TLDs** to check only what you typed.
   If the TLD you typed is not one of your selected TLDs, it is added for that search only: `musicgenerator.si` also checks `music-generator.si` and the other variants with `.si`, listed first in each group. Your TLD selection itself does not change.
 - **A web address**, such as `https://www.example.com/page?x=1`. The protocol, `www.`, port, path and parameters are removed and `example.com` is checked.
@@ -83,7 +83,7 @@ Results are grouped by name. Hyphen variants are grouped with their base name; d
 
 - Tap a group header to collapse or expand it. Use **Collapse all / Expand all** to toggle every group.
 - Turn on **Available only** to hide registered domains. Rows that are still being checked stay visible until they resolve.
-- When some results have expired (past their expiry date, in redemption or pending delete), an **Expired N** chip appears. Turn it on to show only those. With both chips on, you see available and expired domains together. Each new search starts with it off.
+- When some results have expired (past their expiry date, in redemption or pending delete), an **Expired N** chip appears. Turn it on to show only those. **Available only** and **Expired** are separate views: turning one on turns the other off. Each new search starts with it off.
 
 Each row shows a status and may show tags:
 
@@ -94,7 +94,7 @@ Each row shows a status and may show tags:
 | Expiry countdown | The domain expires soon. |
 | Drops in ~Nd, Drops in N–Md | The domain has expired: about when anyone can register it again. See [Expired domains](#expired-domains). |
 | Restricted | The TLD has registration requirements (for example, residency or a trademark) or is not open to the public. |
-| Unknown | The lookup did not give a clear answer. The reason (for example, a timeout or an unreachable server) is shown. |
+| Unknown | The lookup did not give a clear answer. The reason (for example, a timeout or an unreachable server) is shown. For .cn and the Chinese-script xn--fiqs8s and xn--fiqz9s, CNNIC's WHOIS server is sometimes unreachable through a VPN or proxy; DomainQ then asks your DNS service (**Settings > DNS service**) for its real address and queries it directly. If that fails too, the note says so. |
 
 Tap any row to open its details.
 
