@@ -19,8 +19,10 @@
   - Hyphen variants: `nanobanana3` → `nano-banana-3`, `nano-banana3`, `nanobanana-3` (uses on-device English word segmentation)
   - Domain hacks: `coolapp` → `cool.app`, `coo.la`
   - Drop vowels: `greenapple` → `grnp.pl`
-- **Organized results.** Grouped by name, collapsible, with "Collapse all / Expand all" and an "Available only" filter. Tags show the registration year (or "Nd ago"), For sale, expiry countdown, Restricted, and Unknown with a reason.
+- **Organized results.** Grouped by name, collapsible, with "Collapse all / Expand all" and "Available only" / "Expired" filters. Tags show the registration year (or "Nd ago"), For sale, expiry countdown, Restricted, and Unknown with a reason.
 - **Domain details.** Registered, expiry and updated dates, registrar, status codes, name servers, and the raw RDAP/WHOIS response.
+- **Expired domains.** Shows whether an expired domain is in its grace period, redemption or pending delete, and estimates when anyone can register it again from the registry's own dates and published timeline (ICANN for generic TLDs; Nominet, DENIC, Afnic, EURid, SIDN and others for country TLDs).
+- **History.** The registry's dated events for the current registration, and (on tap) the Wayback Machine's captures of the home page per year, with links to the earliest and latest pages. Captures older than the registration date reveal a previous owner.
 - **Traffic estimate.** For registered domains, an optional Similarweb estimate: monthly visits, global and country rank, bounce rate, pages per visit, average visit duration, traffic sources and top countries.
 - **Related sites.** Spots registered domains that seem to share an owner with other domains you have checked: the same name servers, or (opt-in) the same analytics and ad IDs on their home pages, from 30+ tools such as Google Analytics, Tag Manager, AdSense, Meta Pixel, Baidu Tongji, CNZZ, Umami and Plausible. Matches pop up in the app and are marked strong or weak. Everything is matched on your device.
 - **Price comparison.** First-year, renewal and transfer prices from registrars' own official public price lists (Porkbun, OVHcloud), sorted by renewal price and converted with European Central Bank reference rates. No domain names are sent.
@@ -65,6 +67,7 @@ The app contacts:
 - **Similarweb** (optional, can be turned off), to fetch a traffic estimate for registered domains you open.
 - **Public DNS resolvers** (Cloudflare, Google, AliDNS) only if you turn on "DNS precheck" (off by default).
 - **The websites of domains you check**, and **Google Tag Manager** for the containers they load, only if you turn on "Detect analytics and ad codes" (off by default), to read their home pages.
+- **The Internet Archive** (web.archive.org) only when you tap "Look up in the Wayback Machine" on a domain's detail screen.
 - **Google Drive** only if you turn on sync; data goes to your own Drive app data folder.
 
 See the full [Privacy Policy](docs/PRIVACY.md).

@@ -2,6 +2,19 @@
 
 All notable changes to DomainQ are listed here. Downloads are on the [Releases page](https://github.com/seagen-lab/DomainQuery_Android/releases).
 
+## 0.5.0 (2026-12-07)
+
+### Added
+
+- **Expired filter:** when a search finds registered domains that are past their expiry date, in redemption or pending delete, an **Expired N** chip appears next to **Available only** to show just those. The two chips can be combined.
+- **When it drops:** expired domains get a tag such as **Drops in ~34d** or **Drops in 36–59d**, and the detail screen has a **When it drops** card with the stage, the expected date, the registry's timeline and its source.
+  - The estimate uses the registry's own status and "last changed" date, plus its published timeline: ICANN for generic TLDs; Nominet, DENIC, Afnic, EURid, SIDN, DNS Belgium, SWITCH, Red.es and others for country TLDs.
+  - Country TLDs without a published timeline (for example .io, .ai, .co) show the stage only.
+- **History card** on the detail screen:
+  - The registry's dated events for the current registration (registered, transferred, last changed, expiry).
+  - On tap, the Wayback Machine's captures of the home page: first and latest capture, a bar for each year (tap a year to open its calendar), and links to the earliest and latest pages. It points out when captures predate the current registration, and when an available domain was used before.
+- Exported images use the same expired tags.
+
 ## 0.4.1 (2026-12-07)
 
 ### Changed

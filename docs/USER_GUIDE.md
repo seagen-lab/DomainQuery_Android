@@ -8,6 +8,8 @@ This guide covers every feature of DomainQ. Some features (reminders, background
 - [Smart variants](#smart-variants)
 - [Reading the results](#reading-the-results)
 - [Domain details](#domain-details)
+- [Expired domains](#expired-domains)
+- [History](#history)
 - [Related sites](#related-sites)
 - [Background searches](#background-searches)
 - [Clipboard suggestions](#clipboard-suggestions)
@@ -81,6 +83,7 @@ Results are grouped by name. Hyphen variants are grouped with their base name; d
 
 - Tap a group header to collapse or expand it. Use **Collapse all / Expand all** to toggle every group.
 - Turn on **Available only** to hide registered domains. Rows that are still being checked stay visible until they resolve.
+- When some results have expired (past their expiry date, in redemption or pending delete), an **Expired N** chip appears. Turn it on to show only those. With both chips on, you see available and expired domains together. Each new search starts with it off.
 
 Each row shows a status and may show tags:
 
@@ -89,6 +92,7 @@ Each row shows a status and may show tags:
 | Year (e.g. `2009`) or `Nd ago` | When the domain was registered. Recent registrations show days ago. |
 | For sale | The name servers point to a known domain parking service. |
 | Expiry countdown | The domain expires soon. |
+| Drops in ~Nd, Drops in N–Md | The domain has expired: about when anyone can register it again. See [Expired domains](#expired-domains). |
 | Restricted | The TLD has registration requirements (for example, residency or a trademark) or is not open to the public. |
 | Unknown | The lookup did not give a clear answer. The reason (for example, a timeout or an unreachable server) is shown. |
 
@@ -104,13 +108,49 @@ For a **registered** domain:
 - Name servers
 - The raw RDAP or WHOIS response
 - **Traffic estimate** from Similarweb: monthly visits, global and country rank, bounce rate, pages per visit, average visit duration, traffic sources and top countries. On some networks Similarweb blocks the request; use **Open on Similarweb** to view it in a browser instead. This can be turned off in Settings.
+- **When it drops**, for an expired domain (see [Expired domains](#expired-domains))
 - **Preview site** opens the website in an in-app browser.
 
 For an **available** domain:
 
 - A **Register** guide with links to Cloudflare, Spaceship, NameSilo, Namecheap and Porkbun. Links open in a half-screen in-app browser (Custom Tab), so you can compare prices and return to DomainQ quickly.
 
+For every domain, the **History** card shows the registry's record and the website's past (see [History](#history)).
+
 From the detail screen you can also add the domain to **Favorites**.
+
+## Expired domains
+
+DomainQ reads where an expired domain is in the registry's deletion cycle and estimates when anyone can register it again.
+
+| Stage | What it means | How the date is worked out |
+| --- | --- | --- |
+| Expired | Past its expiry date. The owner can still renew it, and the registrar may auction it instead. | A range: deleted today at the earliest, at the end of the grace period at the latest, plus the redemption and pending-delete periods. |
+| Redemption | The registrar has deleted it, but the owner can still restore it. | From the day the registry moved it into redemption (its "last changed" date), plus redemption and pending delete. |
+| Pending delete | It can no longer be restored. The registry releases it when this stage ends. | From the day it entered pending delete. |
+| Being restored | The owner is restoring it. | No date: it normally won't be released. |
+
+The timelines are the ones the registries publish:
+
+- **Generic TLDs** (.com, .net, .org, .app, .xyz and the rest): grace up to 45 days, redemption 30 days, pending delete 5 days (ICANN). Verisign (.com, .net) releases names in its daily run on the 6th day of pending delete, around noon UTC.
+- **.uk:** released 95 days after expiry (Nominet, until 11 May 2027).
+- **.us, .in, .me, .so, .to, .cc:** 45 / 30 / 5 days.
+- **.de, .fr:** 30-day redemption. **.eu, .nl, .be, .ch, .li:** 40-day quarantine. **.es:** free 10 days after expiry.
+- **Other country TLDs** (for example .io, .ai, .co, .cn, .jp) don't publish a timeline, so DomainQ shows the stage without a date.
+
+On the detail screen, the **When it drops** card shows the stage, the expected date, the registry's timeline and where it comes from. Dates are estimates: until a name is released, its registrar can still renew, auction or restore it, and backorder services try to register popular names the moment they drop. Add a domain to Favorites to get a reminder when it becomes available.
+
+Expired .com and .net names that a registrar keeps for its own auction look like ordinary renewed domains in the registry, so DomainQ can't flag them.
+
+## History
+
+The **History** card on the detail screen has two parts:
+
+- **Registry record** (registered domains): the dated events the registry publishes for the current registration, such as Registered, Transferred, Last changed and Expiry. For a domain in redemption or pending delete, the "last changed" date is shown as the day that stage began. Registries only keep the current registration; earlier owners are not published.
+- **Website archive:** tap **Look up in the Wayback Machine** to see how often the Internet Archive captured the domain's home page: the first and latest capture, the total, and a bar for each year. Tap a year to open its capture calendar, or open the earliest page, the latest page or all captures in an in-app browser.
+  - If captures go back before the current registration date, the domain most likely belonged to someone else before.
+  - For an available domain, captures show that it was used before.
+  - This sends the domain name to archive.org, only when you tap. The result is kept on your device for a day; clearing the lookup cache deletes it.
 
 ## Exporting results
 

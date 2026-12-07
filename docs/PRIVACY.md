@@ -1,6 +1,6 @@
 # DomainQ Privacy Policy
 
-**Effective date:** 2026-12-06
+**Effective date:** 2026-12-07
 
 This policy explains what data the DomainQ Android app (package `app.seagenlab.domainquery`, published by seagen-lab) handles and where it goes.
 
@@ -19,6 +19,7 @@ DomainQ stores the following locally in its private app storage:
 - Favorites and their last known status
 - Search history and recent searches
 - Cached lookup results (you can clear them in Settings, or set the cache duration to Off)
+- Wayback Machine capture counts for domains you looked up there, kept for a day and deleted when you clear the lookup cache
 - Related-site records: the name servers of registered domains you have checked and, if you turn on **Detect analytics and ad codes**, the analytics and ad IDs found on their home pages. They are used only to show related sites on your device, are not included in Google Drive sync, and are deleted when you clear the lookup cache.
 - Settings and preferences
 - Clipboard fingerprints (see [Clipboard](#clipboard))
@@ -37,11 +38,12 @@ DomainQ connects directly from your device to the following services. Each servi
 | **Similarweb** | When you open the detail screen of a registered domain and **Traffic estimate** is on. Can be turned off in Settings. | The domain name |
 | **Websites of domains you check** | Only if you turn on **Detect analytics and ad codes** (**off by default**): when you search a registered domain by its full name or open its details, at most once a week per domain, or when you tap **Read again** | One ordinary request for the home page (`https://` first, then `http://`), with a standard mobile browser user agent and no cookies, as if you opened the site in a browser |
 | **Google Tag Manager** (`www.googletagmanager.com`) | With **Detect analytics and ad codes** on, when a home page loads a Tag Manager container | A request for that public container file (`gtm.js?id=GTM-…`); the domain name is not included |
+| **Internet Archive** (`web.archive.org`) | Only when you tap **Look up in the Wayback Machine** on a domain's detail screen | The domain name, to read the capture calendar of its home page |
 | **Google Drive** (your own account) | Only if you turn on **Google Drive sync** | Your DomainQ data, stored in your Drive's hidden app data folder (`appDataFolder`), which is only accessible to DomainQ |
 | **Porkbun** (`api.porkbun.com`) and **OVHcloud** (`eu.api.ovh.com`) | When you open a domain's details with **Price comparison** on (on by default), at most once a day | A request for each registrar's full public price list; **no domain names** |
 | **European Central Bank** (`ecb.europa.eu`) | With **Price comparison** on, at most once a day | A request for the public daily exchange-rate file |
 | **GitHub** (`api.github.com`) | At most once a day when **Check for updates automatically** is on (on by default), or when you tap **Check for updates now** | A request for the latest public release of DomainQ; no personal data |
-| **Websites you choose to open** | When you tap **Preview site**, **Open on Similarweb**, or a registrar link in the Register guide | Opened in an in-app browser tab (Custom Tab) provided by your browser, subject to that browser's and website's policies |
+| **Websites you choose to open** | When you tap **Preview site**, **Open on Similarweb**, a Wayback Machine link in the History card, or a registrar link in the Register guide | Opened in an in-app browser tab (Custom Tab) provided by your browser, subject to that browser's and website's policies |
 
 Registrar links in the Register guide (Cloudflare, Spaceship, NameSilo, Namecheap, Porkbun) are ordinary links. DomainQ does not share any data with these registrars beyond opening their page.
 
